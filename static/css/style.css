@@ -57,6 +57,74 @@ header h1 {
     font-size: 14px;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.how-to-section {
+    margin-bottom: 30px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.how-to-section.expanded {
+    max-height: 2000px;
+    opacity: 1;
+    padding: 20px;
+}
+
+.how-to-content h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 20px 0 10px 0;
+    color: #333;
+}
+
+.how-to-content h3:first-child {
+    margin-top: 0;
+}
+
+.how-to-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.how-to-content ul {
+    list-style-position: inside;
+    margin-bottom: 15px;
+}
+
+.how-to-content li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.how-to-content li strong {
+    font-weight: 600;
+    color: #333;
+}
+
+.how-to-content code {
+    background: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    color: #e91e63;
+}
+
 .main-content {
     display: grid;
     grid-template-columns: 1fr 400px;

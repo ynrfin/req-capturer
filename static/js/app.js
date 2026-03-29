@@ -215,7 +215,15 @@ document.getElementById('responseForm').addEventListener('submit', async (e) => 
     alert(`Response sent! Status: ${response.status}`);
 });
 
+document.getElementById('howToBtn').addEventListener('click', () => {
+    const section = document.getElementById('howToSection');
+    section.classList.toggle('expanded');
+});
+
 window.addEventListener('load', () => {
+    const serverAddress = document.getElementById('serverAddress');
+    serverAddress.textContent = window.location.protocol + '//' + window.location.host;
+    
     initWebSocket();
     
     const container = document.getElementById('requestsContainer');

@@ -10,11 +10,45 @@
     <div class="container">
         <header>
             <h1>HTTP Request Capture Server</h1>
-            <div class="status" id="status">
-                <span class="status-dot"></span>
-                <span class="status-text">Connecting...</span>
+            <div class="header-actions">
+                <button class="btn-secondary" id="howToBtn">How To</button>
+                <div class="status" id="status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
             </div>
         </header>
+        
+        <div class="how-to-section" id="howToSection">
+            <div class="how-to-content">
+                <h3>Basic Usage</h3>
+                <p>Hit any endpoint to <code id="serverAddress">http://localhost:8080</code> other than <code>/</code>, <code>/ws</code>, <code>/send-response</code>, <code>/requests</code>, and <code>/static/*</code> (these are reserved for the web interface).</p>
+                <p>All HTTP methods are supported: GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS. Click on any request card to view full details including headers, query parameters, and body.</p>
+                
+                <h3>Limitations</h3>
+                <ul>
+                    <li>Only last 100 requests are stored in memory (older requests are automatically removed)</li>
+                    <li>Request bodies over 1MB may be truncated to prevent memory issues</li>
+                    <li>WebSocket reconnection attempts are limited to 5 times</li>
+                    <li>No persistence - requests are lost when server restarts</li>
+                </ul>
+                
+                <h3>Response Form Usage</h3>
+                <p>Use the form to simulate different server responses for testing. You can test how your client applications handle different status codes, add custom headers to test header-based authentication or CORS, and verify the response immediately.</p>
+                
+                <h3>Common Use Cases</h3>
+                <ul>
+                    <li><strong>Webhook Testing</strong>: Send webhook payloads and verify they arrive correctly</li>
+                    <li><strong>API Debugging</strong>: See exactly what headers and data your clients are sending</li>
+                    <li><strong>CORS Testing</strong>: Verify preflight OPTIONS requests and CORS headers</li>
+                    <li><strong>Error Handling</strong>: Test how clients react to 4xx and 5xx status codes</li>
+                    <li><strong>Header Inspection</strong>: Check authentication headers, user agents, content types</li>
+                </ul>
+                
+                <h3>WebSocket Connection</h3>
+                <p>Real-time updates when connected (green dot). Auto-reconnects with exponential backoff if disconnected. Check the status indicator in the header to know if live updates are working.</p>
+            </div>
+        </div>
         
         <div class="main-content">
             <div class="request-panel">
