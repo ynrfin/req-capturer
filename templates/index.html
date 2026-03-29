@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Request Capture Server</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTTP Request Capture Server</h1>
+            <div class="status" id="status">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting...</span>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="request-panel">
+                <div class="panel-header">
+                    <h2>Captured Requests</h2>
+                    <button class="btn-secondary" id="clearBtn">Clear All</button>
+                </div>
+                <div class="requests-container" id="requestsContainer"></div>
+            </div>
+            
+            <div class="response-panel">
+                <div class="panel-header">
+                    <h2>Send Response</h2>
+                </div>
+                <form id="responseForm">
+                    <div class="form-group">
+                        <label for="statusCode">Status Code</label>
+                        <select id="statusCode" name="statusCode">
+                            <option value="200">200 OK</option>
+                            <option value="201">201 Created</option>
+                            <option value="204">204 No Content</option>
+                            <option value="400">400 Bad Request</option>
+                            <option value="401">401 Unauthorized</option>
+                            <option value="403">403 Forbidden</option>
+                            <option value="404">404 Not Found</option>
+                            <option value="500">500 Internal Server Error</option>
+                            <option value="502">502 Bad Gateway</option>
+                            <option value="503">503 Service Unavailable</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Headers</label>
+                        <div id="headersContainer"></div>
+                        <button type="button" class="btn-secondary" id="addHeaderBtn">+ Add Header</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="responseBody">Response Body</label>
+                        <textarea id="responseBody" name="body" rows="10" placeholder='{"message": "Hello, World!"}'></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Send Response</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
