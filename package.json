@@ -1,0 +1,20 @@
+{
+  "name": "go-dummy-website",
+  "version": "1.0.0",
+  "description": "A Golang web server that captures incoming HTTP requests in real-time and provides a web interface to view captured request details (body, headers, query parameters) and send custom responses.",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

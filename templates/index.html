@@ -11,10 +11,10 @@
         <header>
             <h1>HTTP Request Capture Server</h1>
             <div class="header-actions">
-                <button class="btn-secondary" id="howToBtn">How To</button>
-                <div class="status" id="status">
-                    <span class="status-dot"></span>
-                    <span class="status-text">Connecting...</span>
+                <button class="btn-secondary" id="howToBtn" data-testid="how-to-btn">How To</button>
+                <div class="status" id="status" data-testid="status">
+                    <span class="status-dot" data-testid="status-dot"></span>
+                    <span class="status-text" data-testid="status-text">Connecting...</span>
                 </div>
             </div>
         </header>
@@ -54,19 +54,19 @@
             <div class="request-panel">
                 <div class="panel-header">
                     <h2>Captured Requests</h2>
-                    <button class="btn-secondary" id="clearBtn">Clear All</button>
+                    <button class="btn-secondary" id="clearBtn" data-testid="clear-btn">Clear All</button>
                 </div>
-                <div class="requests-container" id="requestsContainer"></div>
+                <div class="requests-container" id="requestsContainer" data-testid="requests-container"></div>
             </div>
-            
-            <div class="response-panel">
+
+            <div class="response-panel" data-testid="response-panel">
                 <div class="panel-header">
                     <h2>Send Response</h2>
                 </div>
-                <form id="responseForm">
+                <form id="responseForm" data-testid="response-form">
                     <div class="form-group">
                         <label for="statusCode">Status Code</label>
-                        <select id="statusCode" name="statusCode">
+                        <select id="statusCode" name="statusCode" data-testid="status-code-select">
                             <option value="200">200 OK</option>
                             <option value="201">201 Created</option>
                             <option value="204">204 No Content</option>
@@ -79,19 +79,19 @@
                             <option value="503">503 Service Unavailable</option>
                         </select>
                     </div>
-                    
-                    <div class="form-group">
+
+                    <div class="form-group" data-testid="headers-section">
                         <label>Headers</label>
-                        <div id="headersContainer"></div>
-                        <button type="button" class="btn-secondary" id="addHeaderBtn">+ Add Header</button>
+                        <div id="headersContainer" data-testid="headers-container"></div>
+                        <button type="button" class="btn-secondary" id="addHeaderBtn" data-testid="add-header-btn">+ Add Header</button>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="responseBody">Response Body</label>
-                        <textarea id="responseBody" name="body" rows="10" placeholder='{"message": "Hello, World!"}'></textarea>
+                        <textarea id="responseBody" name="body" rows="10" placeholder='{"message": "Hello, World!"}' data-testid="response-body"></textarea>
                     </div>
-                    
-                    <button type="submit" class="btn-primary">Send Response</button>
+
+                    <button type="submit" class="btn-primary" data-testid="submit-response-btn">Send Response</button>
                 </form>
             </div>
         </div>
