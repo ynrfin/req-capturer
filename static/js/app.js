@@ -212,7 +212,7 @@ document.getElementById('responseForm').addEventListener('submit', async (e) => 
         }),
     });
     
-    alert(`Response sent! Status: ${response.status}`);
+    console.log(`Response sent! Status: ${response.status}`);
 });
 
 document.getElementById('howToBtn').addEventListener('click', () => {
