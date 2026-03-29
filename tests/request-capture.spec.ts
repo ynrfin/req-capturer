@@ -57,10 +57,10 @@ test.describe('Request Capture', () => {
 
     // Check query parameters are shown
     await expect(page.locator('.details-title').filter({ hasText: 'Query Parameters' }).first()).toBeVisible();
-    await expect(page.getByText('q')).toBeVisible();
-    await expect(page.getByText('test')).toBeVisible();
-    await expect(page.getByText('page')).toBeVisible();
-    await expect(page.getByText('1')).toBeVisible();
+    await expect(page.locator('.key-value-pair').filter({ hasText: /q:/ })).toBeVisible();
+    await expect(page.locator('.key-value-pair').filter({ hasText: /test/ })).toBeVisible();
+    await expect(page.locator('.key-value-pair').filter({ hasText: /page:/ })).toBeVisible();
+    await expect(page.locator('.key-value-pair').filter({ hasText: /1/ })).toBeVisible();
   });
 
   test('shows multiple HTTP methods', async ({ page, request }) => {

@@ -22,12 +22,12 @@ test.describe('WebSocket Connection', () => {
   test('shows empty state initially', async ({ page }) => {
     await page.goto('/');
 
-    // Wait for page to load
-    await page.waitForLoadState('networkidle');
+    // Wait for page to load and WebSocket to connect
+    await page.waitForTimeout(2000);
 
-    // Check for empty state message
-    const emptyState = page.getByText('No requests yet');
-    await expect(emptyState).toBeVisible();
-    await expect(page.getByText('Send a request to any endpoint to see it here')).toBeVisible();
+    // Check for empty state message in requests container
+    const requestsContainer = page.getByTestId('requests-container');
+    await expect(requestsContainer).toContainText('No requests yet');
+    await expect(requestsContainer).toContainText('Send a request to any endpoint to see it here');
   });
 });

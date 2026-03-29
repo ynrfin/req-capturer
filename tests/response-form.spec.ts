@@ -17,14 +17,18 @@ test.describe('Response Form', () => {
 
     const statusSelect = page.getByTestId('status-code-select');
 
-    // Click to open dropdown
-    await statusSelect.click();
+    // Check all options exist in the dropdown
+    const options = await statusSelect.locator('option').all();
+    expect(options.length).toBeGreaterThan(0);
 
-    // Check for common status codes
-    await expect(page.getByRole('option', { name: '200 OK' })).toBeVisible();
-    await expect(page.getByRole('option', { name: '201 Created' })).toBeVisible();
-    await expect(page.getByRole('option', { name: '404 Not Found' })).toBeVisible();
-    await expect(page.getByRole('option', { name: '500 Internal Server Error' })).toBeVisible();
+    // Verify some common status codes are present
+    const optionTexts = await Promise.all(
+      options.map(option => option.textContent())
+    );
+    expect(optionTexts).toContain('200 OK');
+    expect(optionTexts).toContain('201 Created');
+    expect(optionTexts).toContain('404 Not Found');
+    expect(optionTexts).toContain('500 Internal Server Error');
   });
 
   test('adds and removes header rows', async ({ page }) => {
