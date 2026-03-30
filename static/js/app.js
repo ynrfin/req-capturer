@@ -81,7 +81,8 @@ function renderRequest(request) {
             ${renderHeaders(request.headers)}
             ${renderQueryParams(request.queryParams)}
             ${renderBody(request.body, request.bodyType)}
-            ${request.response ? renderResponseHeaders(request.response.headers) : ''}
+            ${request.response ? renderSeparator() : ''}
+            ${request.response ? renderResponseHeaders(request.response.headers, request.response.statusCode) : ''}
             ${request.response ? renderResponseBody(request.response.body) : ''}
         </div>
     `;
@@ -98,35 +99,49 @@ function toggleDetails(id) {
 
 function renderHeaders(headers) {
     if (!headers || Object.keys(headers).length === 0) return '';
-    
-    let html = '<div class="details-section"><div class="details-title">Headers</div><div class="details-content">';
-    
+
+    let html = '<div class="details-section"><div class="details-title">' +
+        '<span class="details-icon request-icon">' +
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">' +
+        '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M12 11V5"/><path d="M12 5l-4 4"/><path d="M16 9l-4-4"/>' +
+        '<path d="M4 20h16"/>' +
+        '<path d="M8 20v-4"/><path d="M12 20v-8"/><path d="M16 20v-6"/>' +
+        '</g></svg></span>Headers</div><div class="details-content">';
+
     for (const [key, values] of Object.entries(headers)) {
         const value = Array.isArray(values) ? values.join(', ') : values;
         html += `<div class="key-value-pair"><span class="key">${key}:</span><span class="value">${escapeHtml(value)}</span></div>`;
     }
-    
+
     html += '</div></div>';
     return html;
 }
 
 function renderQueryParams(params) {
     if (!params || Object.keys(params).length === 0) return '';
-    
-    let html = '<div class="details-section"><div class="details-title">Query Parameters</div><div class="details-content">';
-    
+
+    let html = '<div class="details-section"><div class="details-title">' +
+        '<span class="details-icon request-icon">' +
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">' +
+        '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M12 11V5"/><path d="M12 5l-4 4"/><path d="M16 9l-4-4"/>' +
+        '<path d="M4 20h16"/>' +
+        '<path d="M8 20v-4"/><path d="M12 20v-8"/><path d="M16 20v-6"/>' +
+        '</g></svg></span>Query Parameters</div><div class="details-content">';
+
     for (const [key, values] of Object.entries(params)) {
         const value = Array.isArray(values) ? values.join(', ') : values;
         html += `<div class="key-value-pair"><span class="key">${key}:</span><span class="value">${escapeHtml(value)}</span></div>`;
     }
-    
+
     html += '</div></div>';
     return html;
 }
 
 function renderBody(body, bodyType) {
     if (!body || body.length === 0) return '';
-    
+
     let bodyContent;
     if (bodyType === 'json') {
         try {
@@ -138,19 +153,48 @@ function renderBody(body, bodyType) {
     } else {
         bodyContent = body;
     }
-    
+
     return `
         <div class="details-section">
-            <div class="details-title">Body (${bodyType})</div>
+            <div class="details-title">
+                <span class="details-icon request-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 11V5"/><path d="M12 5l-4 4"/><path d="M16 9l-4-4"/>
+                            <path d="M4 20h16"/>
+                            <path d="M8 20v-4"/><path d="M12 20v-8"/><path d="M16 20v-6"/>
+                        </g>
+                    </svg>
+                </span>
+                Body (${bodyType})
+            </div>
             <div class="details-content">${escapeHtml(bodyContent)}</div>
         </div>
     `;
 }
 
-function renderResponseHeaders(headers) {
+function renderSeparator() {
+    return `
+        <div class="details-separator">
+            <div class="separator-line"></div>
+        </div>
+    `;
+}
+
+function renderResponseHeaders(headers, statusCode) {
     if (!headers || Object.keys(headers).length === 0) return '';
 
-    let html = '<div class="details-section"><div class="details-title">Response Headers</div><div class="details-content">';
+    let html = '<div class="details-section">' +
+        '<div class="details-title">' +
+        '<span class="details-icon response-icon">' +
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" style="transform: scaleY(-1);">' +
+        '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M12 13v6"/><path d="M12 19l4-4"/><path d="M8 15l4 4"/>' +
+        '<path d="M4 4h16"/>' +
+        '<path d="M8 4v4"/><path d="M12 4v8"/><path d="M16 4v6"/>' +
+        '</g></svg></span>' +
+        `Response Headers <span class="status-code status-${statusCode}">${statusCode}</span></div>` +
+        '<div class="details-content">';
 
     for (const [key, values] of Object.entries(headers)) {
         const value = Array.isArray(values) ? values.join(', ') : values;
@@ -174,7 +218,18 @@ function renderResponseBody(body) {
 
     return `
         <div class="details-section">
-            <div class="details-title">Response Body</div>
+            <div class="details-title">
+                <span class="details-icon response-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" style="transform: scaleY(-1);">
+                        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 13v6"/><path d="M12 19l4-4"/><path d="M8 15l4 4"/>
+                            <path d="M4 4h16"/>
+                            <path d="M8 4v4"/><path d="M12 4v8"/><path d="M16 4v6"/>
+                        </g>
+                    </svg>
+                </span>
+                Response Body
+            </div>
             <div class="details-content">${escapeHtml(bodyContent)}</div>
         </div>
     `;

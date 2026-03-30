@@ -263,6 +263,76 @@ header h1 {
     color: #666;
     margin-bottom: 6px;
     text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.details-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.request-icon {
+    color: #64b5f6;
+}
+
+.response-icon {
+    color: #4ade80;
+}
+
+.status-code {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-200,
+.status-201,
+.status-202,
+.status-203,
+.status-204 {
+    background: #d1fae5;
+    color: #006c4b;
+}
+
+.status-300,
+.status-301,
+.status-302,
+.status-303,
+.status-304 {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-400,
+.status-401,
+.status-403,
+.status-404 {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.status-500,
+.status-502,
+.status-503 {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.details-separator {
+    margin: 20px 0;
+    padding: 10px 0;
+}
+
+.separator-line {
+    height: 2px;
+    background: linear-gradient(90deg, #64b5f6 50%, #4ade80 50%);
+    border-radius: 1px;
 }
 
 .details-content {
