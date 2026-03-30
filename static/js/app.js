@@ -212,8 +212,55 @@ document.getElementById('responseForm').addEventListener('submit', async (e) => 
         }),
     });
     
-    console.log(`Response sent! Status: ${response.status}`);
+    if (response.ok()) {
+        updateResponseStatus(true, parseInt(statusCode));
+    }
 });
+
+document.getElementById('clearResponseBtn').addEventListener('click', async () => {
+    const response = await fetch('/clear-response', {
+        method: 'POST',
+    });
+    
+    if (response.ok()) {
+        updateResponseStatus(false);
+    }
+});
+
+async function loadResponseConfig() {
+    const response = await fetch('/response-config');
+    if (response.ok()) {
+        const config = await response.json();
+        if (config.active) {
+            document.getElementById('statusCode').value = config.statusCode;
+            document.getElementById('responseBody').value = config.body;
+            
+            const headersContainer = document.getElementById('headersContainer');
+            headersContainer.innerHTML = '';
+            
+            for (const [name, value] of Object.entries(config.headers)) {
+                addHeaderRow(name, value);
+            }
+            
+            updateResponseStatus(true, config.statusCode);
+        }
+    }
+}
+
+function updateResponseStatus(active, statusCode) {
+    const statusDiv = document.getElementById('responseStatus');
+    const clearBtn = document.getElementById('clearResponseBtn');
+    const statusText = document.getElementById('responseStatusText');
+    
+    if (active) {
+        statusDiv.style.display = 'flex';
+        clearBtn.style.display = 'block';
+        statusText.textContent = `Active: ${statusCode}`;
+    } else {
+        statusDiv.style.display = 'none';
+        clearBtn.style.display = 'none';
+    }
+}
 
 document.getElementById('howToBtn').addEventListener('click', () => {
     const section = document.getElementById('howToSection');
@@ -225,6 +272,7 @@ window.addEventListener('load', () => {
     serverAddress.textContent = window.location.protocol + '//' + window.location.host;
     
     initWebSocket();
+    loadResponseConfig();
     
     const container = document.getElementById('requestsContainer');
     container.innerHTML = `

@@ -70,16 +70,13 @@ test.describe('Response Form', () => {
     // Submit form
     await page.getByTestId('submit-response-btn').click();
 
-    // Check console for success message
-    const consoleMessages: string[] = [];
-    page.on('console', msg => {
-      consoleMessages.push(msg.text());
-    });
+    // Verify response status indicator appears
+    await expect(page.getByTestId('response-status')).toBeVisible();
+    await expect(page.getByTestId('response-config-dot')).toBeVisible();
+    await expect(page.getByText('Active: 201')).toBeVisible();
 
-    await page.waitForTimeout(1000);
-
-    // Verify success message was logged
-    expect(consoleMessages.some(msg => msg.includes('Response sent! Status: 201'))).toBe(true);
+    // Verify clear button appears
+    await expect(page.getByTestId('clear-response-btn')).toBeVisible();
   });
 
   test('handles different status codes', async ({ page }) => {
@@ -96,8 +93,61 @@ test.describe('Response Form', () => {
       await page.getByTestId('submit-response-btn').click();
       await page.waitForTimeout(500);
 
-      // Verify submission worked
-      await expect(statusSelect).toBeVisible();
+      // Verify response status indicator updated
+      await expect(page.getByTestId('response-status')).toBeVisible();
+      const statusNumber = parseInt(code.split(' ')[0]);
+      await expect(page.getByText(`Active: ${statusNumber}`)).toBeVisible();
     }
+  });
+
+  test('clears response configuration', async ({ page }) => {
+    await page.goto('/');
+
+    // Set a response config
+    const statusSelect = page.getByTestId('status-code-select');
+    await statusSelect.selectOption('201 Created');
+    await page.getByTestId('response-body').fill('Test message');
+    await page.getByTestId('submit-response-btn').click();
+
+    // Verify config is active
+    await expect(page.getByTestId('response-status')).toBeVisible();
+    await expect(page.getByTestId('clear-response-btn')).toBeVisible();
+
+    // Clear the config
+    await page.getByTestId('clear-response-btn').click();
+
+    // Verify config is cleared
+    await expect(page.getByTestId('response-status')).not.toBeVisible();
+    await expect(page.getByTestId('clear-response-btn')).not.toBeVisible();
+  });
+
+  test('active response config is used for incoming requests', async ({ page, request }) => {
+    await page.goto('/');
+
+    // Set a custom response config
+    const statusSelect = page.getByTestId('status-code-select');
+    await statusSelect.selectOption('404 Not Found');
+    await page.getByTestId('response-body').fill('Custom error message');
+    await page.getByTestId('submit-response-btn').click();
+
+    // Wait for config to be saved
+    await expect(page.getByTestId('response-status')).toBeVisible();
+
+    // Make a request to the server
+    const response = await request.get('http://localhost:8080/api/test');
+
+    // Verify the custom response was used
+    expect(response.status()).toBe(404);
+    const body = await response.text();
+    expect(body).toBe('Custom error message');
+
+    // Clear the config
+    await page.getByTestId('clear-response-btn').click();
+
+    // Make another request
+    const response2 = await request.get('http://localhost:8080/api/test2');
+
+    // Verify default response is returned
+    expect(response2.status()).toBe(200);
   });
 });

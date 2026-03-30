@@ -34,7 +34,7 @@
                 </ul>
                 
                 <h3>Response Form Usage</h3>
-                <p>Use the form to simulate different server responses for testing. You can test how your client applications handle different status codes, add custom headers to test header-based authentication or CORS, and verify the response immediately.</p>
+                <p>Use the form to configure a custom response that will be used for all incoming requests. You can test how your client applications handle different status codes, add custom headers to test header-based authentication or CORS, and verify the response by making test requests. Click "Clear" to disable the custom response and return to the default behavior.</p>
                 
                 <h3>Common Use Cases</h3>
                 <ul>
@@ -62,6 +62,11 @@
             <div class="response-panel" data-testid="response-panel">
                 <div class="panel-header">
                     <h2>Send Response</h2>
+                    <button class="btn-secondary" id="clearResponseBtn" data-testid="clear-response-btn" style="display: none;">Clear</button>
+                </div>
+                <div class="response-status" id="responseStatus" style="display: none;" data-testid="response-status">
+                    <span class="status-dot active-config" data-testid="response-config-dot"></span>
+                    <span class="status-text" id="responseStatusText">Active: 200 OK</span>
                 </div>
                 <form id="responseForm" data-testid="response-form">
                     <div class="form-group">

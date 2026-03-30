@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"strings"
 	"sync"
@@ -16,10 +17,12 @@ import (
 )
 
 var (
-	requestStore      []models.CapturedRequest
-	storeMutex        sync.RWMutex
-	broadcasters      []chan<- models.CapturedRequest
-	broadcastersMutex sync.RWMutex
+	requestStore         []models.CapturedRequest
+	storeMutex           sync.RWMutex
+	broadcasters         []chan<- models.CapturedRequest
+	broadcastersMutex    sync.RWMutex
+	activeResponseConfig *models.ResponseConfig
+	responseConfigMutex  sync.RWMutex
 )
 
 func AddBroadcaster(ch chan<- models.CapturedRequest) {
@@ -45,9 +48,27 @@ func GetRequests() []models.CapturedRequest {
 	return requestStore
 }
 
+func SetResponseConfig(config models.ResponseConfig) {
+	responseConfigMutex.Lock()
+	defer responseConfigMutex.Unlock()
+	activeResponseConfig = &config
+}
+
+func GetResponseConfig() *models.ResponseConfig {
+	responseConfigMutex.RLock()
+	defer responseConfigMutex.RUnlock()
+	return activeResponseConfig
+}
+
+func ClearResponseConfig() {
+	responseConfigMutex.Lock()
+	defer responseConfigMutex.Unlock()
+	activeResponseConfig = nil
+}
+
 func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 	return func(c echo.Context) error {
-		if c.Request().URL.Path == "/ws" || c.Request().URL.Path == "/" || c.Request().URL.Path == "/send-response" || strings.HasPrefix(c.Request().URL.Path, "/static/") || strings.HasPrefix(c.Request().URL.Path, "/templates/") {
+		if c.Request().URL.Path == "/ws" || c.Request().URL.Path == "/" || c.Request().URL.Path == "/send-response" || c.Request().URL.Path == "/response-config" || c.Request().URL.Path == "/clear-response" || strings.HasPrefix(c.Request().URL.Path, "/static/") || strings.HasPrefix(c.Request().URL.Path, "/templates/") {
 			return next(c)
 		}
 
@@ -89,6 +110,21 @@ func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 			BodyType:    bodyType,
 		}
 
+		log.Printf("[CAPTURE] %s %s", request.Method, request.Path)
+		log.Printf("Headers:")
+		for key, values := range request.Headers {
+			for _, value := range values {
+				log.Printf("  %s: %s", key, value)
+			}
+		}
+		if len(request.Body) > 0 {
+			bodyStr := string(request.Body)
+			if len(bodyStr) > 200 {
+				bodyStr = bodyStr[:200] + "... (truncated)"
+			}
+			log.Printf("Body (%s): %s", request.BodyType, bodyStr)
+		}
+
 		storeMutex.Lock()
 		if len(requestStore) >= 100 {
 			requestStore = requestStore[1:]
@@ -112,6 +148,18 @@ func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 			}
 		} else {
 			responseBody = string(bodyBytes)
+		}
+
+		responseConfigMutex.RLock()
+		config := activeResponseConfig
+		responseConfigMutex.RUnlock()
+
+		if config != nil {
+			for key, value := range config.Headers {
+				c.Response().Header().Set(key, value)
+			}
+			c.Response().Status = config.StatusCode
+			return c.String(config.StatusCode, config.Body)
 		}
 
 		return c.JSON(http.StatusOK, map[string]interface{}{

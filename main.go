@@ -19,7 +19,9 @@ func main() {
 	})
 
 	e.GET("/ws", handlers.HandleWebSocket)
-	e.POST("/send-response", handlers.HandleResponse)
+	e.POST("/send-response", handlers.HandleSaveResponse)
+	e.GET("/response-config", handlers.HandleGetResponseConfig)
+	e.POST("/clear-response", handlers.HandleClearResponse)
 	e.GET("/requests", handlers.HandleRequest)
 	e.Static("/static", "static")
 	e.Pre(middleware.CaptureMiddleware)

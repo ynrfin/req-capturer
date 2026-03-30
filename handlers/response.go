@@ -1,14 +1,14 @@
 package handlers
 
 import (
-	"net/http"
-
+	"go-dummy-website/middleware"
 	"go-dummy-website/models"
+	"net/http"
 
 	"github.com/labstack/echo/v4"
 )
 
-func HandleResponse(c echo.Context) error {
+func HandleSaveResponse(c echo.Context) error {
 	var config models.ResponseConfig
 	if err := c.Bind(&config); err != nil {
 		return c.JSON(http.StatusBadRequest, map[string]string{
@@ -22,10 +22,30 @@ func HandleResponse(c echo.Context) error {
 		})
 	}
 
-	for key, value := range config.Headers {
-		c.Response().Header().Set(key, value)
-	}
+	middleware.SetResponseConfig(config)
+	return c.JSON(http.StatusOK, map[string]string{
+		"message": "Response configuration saved",
+	})
+}
 
-	c.Response().Status = config.StatusCode
-	return c.String(config.StatusCode, config.Body)
+func HandleClearResponse(c echo.Context) error {
+	middleware.ClearResponseConfig()
+	return c.JSON(http.StatusOK, map[string]string{
+		"message": "Response configuration cleared",
+	})
+}
+
+func HandleGetResponseConfig(c echo.Context) error {
+	config := middleware.GetResponseConfig()
+	if config == nil {
+		return c.JSON(http.StatusOK, map[string]interface{}{
+			"active": false,
+		})
+	}
+	return c.JSON(http.StatusOK, map[string]interface{}{
+		"active":     true,
+		"statusCode": config.StatusCode,
+		"headers":    config.Headers,
+		"body":       config.Body,
+	})
 }
