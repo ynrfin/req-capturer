@@ -274,12 +274,18 @@ header h1 {
     justify-content: center;
 }
 
+.request-icon svg {
+    color: #64b5f6 !important;
+}
+
+.response-icon svg {
+    color: #4ade80 !important;
+}
+
 .request-icon {
-    color: #64b5f6;
 }
 
 .response-icon {
-    color: #4ade80;
 }
 
 .status-code {
@@ -325,14 +331,52 @@ header h1 {
 }
 
 .details-separator {
-    margin: 20px 0;
-    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 30px 0 20px 0;
+    padding: 0;
 }
 
 .separator-line {
     height: 2px;
     background: linear-gradient(90deg, #64b5f6 50%, #4ade80 50%);
     border-radius: 1px;
+    width: 100%;
+}
+
+.separator-request-label,
+.separator-response-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.separator-request-label {
+    border-color: #64b5f6;
+    color: #64b5f6;
+}
+
+.separator-response-label {
+    border-color: #4ade80;
+    color: #4ade80;
+}
+
+.separator-label .separator-text {
+    text-transform: uppercase;
+}
+
+.separator-label .separator-icon svg {
+    width: 16px;
+    height: 16px;
 }
 
 .details-content {
