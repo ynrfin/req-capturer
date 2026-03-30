@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('WebSocket Connection', () => {
+  test.beforeEach(async ({ request }) => {
+    await request.post('http://localhost:8080/clear-response');
+    await request.post('http://localhost:8080/clear-requests');
+  });
+
   test('page loads and WebSocket connects', async ({ page }) => {
     await page.goto('/');
 

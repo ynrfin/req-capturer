@@ -23,6 +23,7 @@ func main() {
 	e.GET("/response-config", handlers.HandleGetResponseConfig)
 	e.POST("/clear-response", handlers.HandleClearResponse)
 	e.GET("/requests", handlers.HandleRequest)
+	e.POST("/clear-requests", handlers.HandleClearRequests)
 	e.Static("/static", "static")
 	e.Pre(middleware.CaptureMiddleware)
 

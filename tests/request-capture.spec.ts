@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Request Capture', () => {
+  test.beforeEach(async ({ request }) => {
+    await request.post('http://localhost:8080/clear-response');
+    await request.post('http://localhost:8080/clear-requests');
+  });
+
   test('captures and displays external requests', async ({ page, request }) => {
     await page.goto('/');
 
@@ -39,8 +44,9 @@ test.describe('Request Capture', () => {
     await expect(page.getByText('test-value').first()).toBeVisible();
 
     // Check for JSON body content
-    await expect(page.getByText('key')).toBeVisible();
-    await expect(page.getByText('value')).toBeVisible();
+    const bodyElement = page.locator('.details-title').filter({ hasText: 'Body' }).locator('..').locator('.details-content').first();
+    await expect(bodyElement).toContainText('"key"');
+    await expect(bodyElement).toContainText('"value"');
   });
 
   test('captures GET requests with query parameters', async ({ page, request }) => {
@@ -56,11 +62,12 @@ test.describe('Request Capture', () => {
     await page.locator('.request-header').first().click();
 
     // Check query parameters are shown
-    await expect(page.locator('.details-title').filter({ hasText: 'Query Parameters' }).first()).toBeVisible();
-    await expect(page.locator('.key-value-pair').filter({ hasText: /q:/ })).toBeVisible();
-    await expect(page.locator('.key-value-pair').filter({ hasText: /test/ })).toBeVisible();
-    await expect(page.locator('.key-value-pair').filter({ hasText: /page:/ })).toBeVisible();
-    await expect(page.locator('.key-value-pair').filter({ hasText: /1/ })).toBeVisible();
+    const queryParamsSection = page.locator('.details-title').filter({ hasText: 'Query Parameters' }).locator('..').locator('.details-content').first();
+    await expect(queryParamsSection).toBeVisible();
+    await expect(queryParamsSection).toContainText('q:');
+    await expect(queryParamsSection).toContainText('test');
+    await expect(queryParamsSection).toContainText('page:');
+    await expect(queryParamsSection).toContainText('1');
   });
 
   test('shows multiple HTTP methods', async ({ page, request }) => {
@@ -98,5 +105,57 @@ test.describe('Request Capture', () => {
     // Verify empty state is shown
     await expect(page.getByText('No requests yet')).toBeVisible();
     await expect(page.getByText('Send a request to any endpoint to see it here')).toBeVisible();
+  });
+
+  test('displays request body correctly in UI', async ({ page, request }) => {
+    await page.goto('/');
+
+    // Send a POST request with complex JSON body
+    const testBody = {
+      message: 'hello world',
+      number: 42,
+      nested: {
+        key: 'value',
+        array: [1, 2, 3]
+      }
+    };
+
+    await request.post('http://localhost:8080/api/body-test', {
+      headers: { 'Content-Type': 'application/json' },
+      data: testBody,
+    });
+
+    // Wait for request to appear
+    await page.waitForSelector('.request-card', { timeout: 5000 });
+
+    // Click to expand request details
+    await page.locator('.request-header').first().click();
+
+    // Verify Body section is visible and wait for content
+    await expect(page.locator('.details-title').filter({ hasText: 'Body' }).first()).toBeVisible();
+    await page.waitForTimeout(500);
+
+    // Verify body type is correctly identified as JSON
+    await expect(page.getByText(/Body \(json\)/).first()).toBeVisible();
+
+    // Verify JSON content is displayed correctly (not base64 encoded)
+    const bodyElement = page.locator('.details-title').filter({ hasText: 'Body' }).locator('..').locator('.details-content').first();
+    await expect(bodyElement).toContainText('"message"');
+    await expect(bodyElement).toContainText('"hello world"');
+    await expect(bodyElement).toContainText('"number"');
+    await expect(bodyElement).toContainText('42');
+    await expect(bodyElement).toContainText('"nested"');
+    await expect(bodyElement).toContainText('"key"');
+    await expect(bodyElement).toContainText('"value"');
+    await expect(bodyElement).toContainText('"array"');
+    await expect(bodyElement).toContainText('1');
+    await expect(bodyElement).toContainText('2');
+    await expect(bodyElement).toContainText('3');
+
+    // Verify no base64 content is shown (would look like eyJhIjoiYiJ9...)
+    const bodyContent = await bodyElement.textContent();
+    expect(bodyContent).not.toMatch(/^[A-Za-z0-9+/]+={0,2}$/);
+    expect(bodyContent).toContain('{');
+    expect(bodyContent).toContain('}');
   });
 });

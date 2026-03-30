@@ -66,6 +66,12 @@ func ClearResponseConfig() {
 	activeResponseConfig = nil
 }
 
+func ClearRequests() {
+	storeMutex.Lock()
+	defer storeMutex.Unlock()
+	requestStore = []models.CapturedRequest{}
+}
+
 func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 	return func(c echo.Context) error {
 		if c.Request().URL.Path == "/ws" || c.Request().URL.Path == "/" || c.Request().URL.Path == "/send-response" || c.Request().URL.Path == "/response-config" || c.Request().URL.Path == "/clear-response" || strings.HasPrefix(c.Request().URL.Path, "/static/") || strings.HasPrefix(c.Request().URL.Path, "/templates/") {

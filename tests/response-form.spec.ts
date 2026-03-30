@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Response Form', () => {
+  test.beforeEach(async ({ request }) => {
+    await request.post('http://localhost:8080/clear-response');
+    await request.post('http://localhost:8080/clear-requests');
+  });
+
   test('form elements are visible', async ({ page }) => {
     await page.goto('/');
 
@@ -67,11 +72,20 @@ test.describe('Response Form', () => {
     await page.getByPlaceholder('Header Name').fill('X-Test-Header');
     await page.getByPlaceholder('Header Value').fill('test-123');
 
-    // Submit form
-    await page.getByTestId('submit-response-btn').click();
+    // Submit form and wait for response
+    const [response] = await Promise.all([
+      page.waitForResponse(resp => resp.url().includes('/send-response')),
+      page.getByTestId('submit-response-btn').click(),
+    ]);
+
+    // Verify the API call succeeded
+    expect(response.ok()).toBeTruthy();
+
+    // Wait for UI to update
+    await page.waitForTimeout(500);
 
     // Verify response status indicator appears
-    await expect(page.getByTestId('response-status')).toBeVisible();
+    await expect(page.getByTestId('response-status')).toBeVisible({ timeout: 5000 });
     await expect(page.getByTestId('response-config-dot')).toBeVisible();
     await expect(page.getByText('Active: 201')).toBeVisible();
 
