@@ -74,7 +74,7 @@ func ClearRequests() {
 
 func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 	return func(c echo.Context) error {
-		if c.Request().URL.Path == "/ws" || c.Request().URL.Path == "/" || c.Request().URL.Path == "/send-response" || c.Request().URL.Path == "/response-config" || c.Request().URL.Path == "/clear-response" || strings.HasPrefix(c.Request().URL.Path, "/static/") || strings.HasPrefix(c.Request().URL.Path, "/templates/") {
+		if c.Request().URL.Path == "/ws" || c.Request().URL.Path == "/" || c.Request().URL.Path == "/send-response" || c.Request().URL.Path == "/response-config" || c.Request().URL.Path == "/clear-response" || c.Request().URL.Path == "/requests" || c.Request().URL.Path == "/clear-requests" || strings.HasPrefix(c.Request().URL.Path, "/static/") || strings.HasPrefix(c.Request().URL.Path, "/templates/") {
 			return next(c)
 		}
 
@@ -131,23 +131,10 @@ func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 			log.Printf("Body (%s): %s", request.BodyType, bodyStr)
 		}
 
-		storeMutex.Lock()
-		if len(requestStore) >= 100 {
-			requestStore = requestStore[1:]
-		}
-		requestStore = append(requestStore, request)
-		storeMutex.Unlock()
-
-		broadcastersMutex.RLock()
-		for _, ch := range broadcasters {
-			select {
-			case ch <- request:
-			default:
-			}
-		}
-		broadcastersMutex.RUnlock()
-
 		var responseBody interface{}
+		var responseStatusCode int
+		var responseHeaders map[string][]string
+
 		if len(bodyBytes) > 0 && bodyType == "json" {
 			if err := json.Unmarshal(bodyBytes, &responseBody); err != nil {
 				responseBody = string(bodyBytes)
@@ -161,14 +148,33 @@ func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 		responseConfigMutex.RUnlock()
 
 		if config != nil {
+			responseStatusCode = config.StatusCode
+			responseHeaders = make(map[string][]string)
 			for key, value := range config.Headers {
 				c.Response().Header().Set(key, value)
+				responseHeaders[key] = []string{value}
 			}
 			c.Response().Status = config.StatusCode
+
+			request.Response = &models.ResponseData{
+				StatusCode: responseStatusCode,
+				Headers:    responseHeaders,
+				Body:       config.Body,
+			}
+
+			storeRequestAndBroadcast(request)
+
 			return c.String(config.StatusCode, config.Body)
 		}
 
-		return c.JSON(http.StatusOK, map[string]interface{}{
+		responseStatusCode = http.StatusOK
+		c.Response().Header().Set(echo.HeaderContentType, echo.MIMEApplicationJSONCharsetUTF8)
+		responseHeaders = make(map[string][]string)
+		for key, values := range c.Response().Header() {
+			responseHeaders[key] = values
+		}
+
+		responseJSON, _ := json.Marshal(map[string]interface{}{
 			"message":     "Request captured",
 			"method":      request.Method,
 			"path":        request.Path,
@@ -176,5 +182,33 @@ func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 			"queryParams": request.QueryParams,
 			"body":        responseBody,
 		})
+
+		request.Response = &models.ResponseData{
+			StatusCode: responseStatusCode,
+			Headers:    responseHeaders,
+			Body:       string(responseJSON),
+		}
+
+		storeRequestAndBroadcast(request)
+
+		return c.JSONBlob(http.StatusOK, responseJSON)
 	}
+}
+
+func storeRequestAndBroadcast(request models.CapturedRequest) {
+	storeMutex.Lock()
+	if len(requestStore) >= 100 {
+		requestStore = requestStore[1:]
+	}
+	requestStore = append(requestStore, request)
+	storeMutex.Unlock()
+
+	broadcastersMutex.RLock()
+	for _, ch := range broadcasters {
+		select {
+		case ch <- request:
+		default:
+		}
+	}
+	broadcastersMutex.RUnlock()
 }

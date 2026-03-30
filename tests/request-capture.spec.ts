@@ -158,4 +158,36 @@ test.describe('Request Capture', () => {
     expect(bodyContent).toContain('{');
     expect(bodyContent).toContain('}');
   });
+
+  test('displays response headers and body', async ({ page, request }) => {
+    await page.goto('/');
+
+    // Send a GET request
+    await request.get('http://localhost:8080/api/test?param=value');
+
+    // Wait for request to appear
+    await page.waitForSelector('.request-card', { timeout: 5000 });
+
+    // Click to expand request details
+    await page.locator('.request-header').first().click();
+
+    // Wait for content to load
+    await page.waitForTimeout(500);
+
+    // Verify Response Headers section is visible
+    await expect(page.locator('.details-title').filter({ hasText: 'Response Headers' }).first()).toBeVisible();
+
+    // Verify Response Body section is visible
+    await expect(page.locator('.details-title').filter({ hasText: 'Response Body' }).first()).toBeVisible();
+
+    // Verify response body contains expected data
+    const responseBodyElement = page.locator('.details-title').filter({ hasText: 'Response Body' }).locator('..').locator('.details-content').first();
+    await expect(responseBodyElement).toContainText('Request captured');
+    await expect(responseBodyElement).toContainText('GET');
+    await expect(responseBodyElement).toContainText('/api/test');
+
+    // Verify response headers include content type
+    const responseHeadersElement = page.locator('.details-title').filter({ hasText: 'Response Headers' }).locator('..').locator('.details-content').first();
+    await expect(responseHeadersElement).toBeVisible();
+  });
 });

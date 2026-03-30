@@ -81,6 +81,8 @@ function renderRequest(request) {
             ${renderHeaders(request.headers)}
             ${renderQueryParams(request.queryParams)}
             ${renderBody(request.body, request.bodyType)}
+            ${request.response ? renderResponseHeaders(request.response.headers) : ''}
+            ${request.response ? renderResponseBody(request.response.body) : ''}
         </div>
     `;
     
@@ -140,6 +142,39 @@ function renderBody(body, bodyType) {
     return `
         <div class="details-section">
             <div class="details-title">Body (${bodyType})</div>
+            <div class="details-content">${escapeHtml(bodyContent)}</div>
+        </div>
+    `;
+}
+
+function renderResponseHeaders(headers) {
+    if (!headers || Object.keys(headers).length === 0) return '';
+
+    let html = '<div class="details-section"><div class="details-title">Response Headers</div><div class="details-content">';
+
+    for (const [key, values] of Object.entries(headers)) {
+        const value = Array.isArray(values) ? values.join(', ') : values;
+        html += `<div class="key-value-pair"><span class="key">${key}:</span><span class="value">${escapeHtml(value)}</span></div>`;
+    }
+
+    html += '</div></div>';
+    return html;
+}
+
+function renderResponseBody(body) {
+    if (!body || body.length === 0) return '';
+
+    let bodyContent;
+    try {
+        const parsed = JSON.parse(body);
+        bodyContent = JSON.stringify(parsed, null, 2);
+    } catch (e) {
+        bodyContent = body;
+    }
+
+    return `
+        <div class="details-section">
+            <div class="details-title">Response Body</div>
             <div class="details-content">${escapeHtml(bodyContent)}</div>
         </div>
     `;

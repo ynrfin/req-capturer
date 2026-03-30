@@ -11,6 +11,13 @@ type CapturedRequest struct {
 	QueryParams map[string][]string `json:"queryParams"`
 	Body        string              `json:"body"`
 	BodyType    string              `json:"bodyType"`
+	Response    *ResponseData       `json:"response,omitempty"`
+}
+
+type ResponseData struct {
+	StatusCode int                 `json:"statusCode"`
+	Headers    map[string][]string `json:"headers"`
+	Body       string              `json:"body"`
 }
 
 type ResponseConfig struct {
