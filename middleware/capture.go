@@ -106,7 +106,7 @@ func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 			Path:        c.Request().URL.Path,
 			Headers:     headers,
 			QueryParams: queryParams,
-			Body:        bodyBytes,
+			Body:        string(bodyBytes),
 			BodyType:    bodyType,
 		}
 
@@ -118,7 +118,7 @@ func CaptureMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 			}
 		}
 		if len(request.Body) > 0 {
-			bodyStr := string(request.Body)
+			bodyStr := request.Body
 			if len(bodyStr) > 200 {
 				bodyStr = bodyStr[:200] + "... (truncated)"
 			}

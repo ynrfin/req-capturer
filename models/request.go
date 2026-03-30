@@ -9,7 +9,7 @@ type CapturedRequest struct {
 	Path        string              `json:"path"`
 	Headers     map[string][]string `json:"headers"`
 	QueryParams map[string][]string `json:"queryParams"`
-	Body        []byte              `json:"body"`
+	Body        string              `json:"body"`
 	BodyType    string              `json:"bodyType"`
 }
 
