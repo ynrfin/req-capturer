@@ -307,6 +307,15 @@ document.getElementById('responseForm').addEventListener('submit', async (e) => 
     
     if (response.ok()) {
         updateResponseStatus(true, parseInt(statusCode));
+
+        // Add visual feedback to submit button
+        const submitBtn = document.querySelector('[data-testid="submit-response-btn"]');
+        submitBtn.classList.add('success-state');
+        
+        // Remove success state after 2 seconds
+        setTimeout(() => {
+            submitBtn.classList.remove('success-state');
+        }, 2000);
     }
 });
 
