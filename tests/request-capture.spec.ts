@@ -227,20 +227,20 @@ test.describe('Request Capture', () => {
     // Verify RESPONSE section header is visible with green line
     const responseSeparator = page.locator('.separator-response-label').first();
     await expect(responseSeparator).toBeVisible();
-    await expect(responseSeparator.locator('.separator-text')).toContainText('RESPONSE: 200');
+
+    // Verify "RESPONSE" text is displayed
+    const responseText = responseSeparator.locator('.separator-text').first();
+    await expect(responseText).toContainText('RESPONSE');
+
+    // Verify status code is displayed separately
+    const responseStatus = responseSeparator.locator('.separator-status').first();
+    await expect(responseStatus).toBeVisible();
+    await expect(responseStatus).toHaveText('200');
 
     // Verify Response Headers section exists
     await expect(page.locator('.details-title').filter({ hasText: 'Response Headers' }).first()).toBeVisible();
 
     // Verify Response Body section exists
     await expect(page.locator('.details-title').filter({ hasText: 'Response Body' }).first()).toBeVisible();
-
-    // Verify status code is displayed as "RESPONSE: 200" format
-    const responseText = await responseSeparator.locator('.separator-text').textContent();
-    expect(responseText).toBe('RESPONSE: 200');
-
-    // Verify no status code badge exists (no more individual status code)
-    const statusBadges = page.locator('.status-code');
-    await expect(statusBadges).toHaveCount(0);
   });
 });

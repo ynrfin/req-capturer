@@ -332,6 +332,12 @@ header h1 {
     text-transform: uppercase;
 }
 
+.separator-label .separator-status {
+    color: #4ade80;
+    font-size: 18px;
+    font-weight: 700;
+}
+
 .separator-label .separator-icon svg {
     width: 16px;
     height: 16px;
