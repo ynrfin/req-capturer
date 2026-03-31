@@ -190,4 +190,57 @@ test.describe('Request Capture', () => {
     const responseHeadersElement = page.locator('.details-title').filter({ hasText: 'Response Headers' }).locator('..').locator('.details-content').first();
     await expect(responseHeadersElement).toBeVisible();
   });
+
+  test('verifies request and response section layout', async ({ page, request }) => {
+    await page.goto('/');
+
+    // Send a POST request
+    await request.post('http://localhost:8080/api/layout-test', {
+      headers: { 'Content-Type': 'application/json' },
+      data: { key: 'value', number: 123 },
+    });
+
+    // Wait for request to appear
+    await page.waitForSelector('.request-card', { timeout: 5000 });
+
+    // Click to expand request details
+    await page.locator('.request-header').first().click();
+
+    // Wait for content to load
+    await page.waitForTimeout(500);
+
+    // Verify REQUEST section header is visible with blue line
+    const requestSeparator = page.locator('.separator-request-label').first();
+    await expect(requestSeparator).toBeVisible();
+    await expect(requestSeparator.locator('.separator-text')).toContainText('REQUEST');
+
+    // Verify Headers section exists
+    await expect(page.locator('.details-title').filter({ hasText: 'Headers' }).first()).toBeVisible();
+
+    // Verify Query Parameters section does not exist (no query params)
+    const queryParamsSection = page.locator('.details-title').filter({ hasText: 'Query Parameters' }).first();
+    await expect(queryParamsSection).not.toBeVisible();
+
+    // Verify Body section exists
+    await expect(page.locator('.details-title').filter({ hasText: 'Body (json)' }).first()).toBeVisible();
+
+    // Verify RESPONSE section header is visible with green line
+    const responseSeparator = page.locator('.separator-response-label').first();
+    await expect(responseSeparator).toBeVisible();
+    await expect(responseSeparator.locator('.separator-text')).toContainText('RESPONSE: 200');
+
+    // Verify Response Headers section exists
+    await expect(page.locator('.details-title').filter({ hasText: 'Response Headers' }).first()).toBeVisible();
+
+    // Verify Response Body section exists
+    await expect(page.locator('.details-title').filter({ hasText: 'Response Body' }).first()).toBeVisible();
+
+    // Verify status code is displayed as "RESPONSE: 200" format
+    const responseText = await responseSeparator.locator('.separator-text').textContent();
+    expect(responseText).toBe('RESPONSE: 200');
+
+    // Verify no status code badge exists (no more individual status code)
+    const statusBadges = page.locator('.status-code');
+    await expect(statusBadges).toHaveCount(0);
+  });
 });
