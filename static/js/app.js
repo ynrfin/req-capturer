@@ -101,11 +101,7 @@ function toggleDetails(id) {
 function renderHeaders(headers) {
     if (!headers || Object.keys(headers).length === 0) return '';
 
-    let html = '<div class="details-section"><div class="details-title">' +
-        '<span class="details-icon request-icon">' +
-        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">' +
-        '<path fill="currentColor" fill-rule="evenodd" d="M1.625 12c0 .414.336.75.75.75h10.973l-1.961 1.68a.75.75 0 1 0 .976 1.14l3.5-3a.75.75 0 0 0-1.14l-3.5-3a.75.75 0 1 0-.976 1.14l1.96 1.68H2.376a.75.75 0 0 0-.75.75" clip-rule="evenodd"/><path fill="currentColor" d="M9.375 9.75h.378a2.25 2.25 0 0 1 3.586-2.458l3.5 3a2.25 2.25 0 0 1 0 3.416l-3.5 3a2.25 2.25 0 0 1-3.586-2.458h-.378V16c0 2.828 0 4.243.879 5.121c.878.879 2.293.879 5.121.879h1c2.828 0 4.243 0 5.121-.879c.879-.878.879-2.293.879-5.121V8c0-2.828 0-4.243-.879-5.121C20.618 2 19.203 2 16.375 2h-1c-2.828 0-4.243 0-5.121.879c-.879.878-.879 2.293-.879 5.121z"/>' +
-        '</svg></span>Headers</div><div class="details-content">';
+    let html = '<div class="details-section"><div class="details-title">Headers</div><div class="details-content">';
 
     for (const [key, values] of Object.entries(headers)) {
         const value = Array.isArray(values) ? values.join(', ') : values;
@@ -119,11 +115,7 @@ function renderHeaders(headers) {
 function renderQueryParams(params) {
     if (!params || Object.keys(params).length === 0) return '';
 
-    let html = '<div class="details-section"><div class="details-title">' +
-        '<span class="details-icon request-icon">' +
-        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">' +
-        '<path fill="currentColor" fill-rule="evenodd" d="M1.625 12c0 .414.336.75.75.75h10.973l-1.961 1.68a.75.75 0 1 0 .976 1.14l3.5-3a.75.75 0 0 0-1.14l-3.5-3a.75.75 0 1 0-.976 1.14l1.96 1.68H2.376a.75.75 0 0 0-.75.75" clip-rule="evenodd"/><path fill="currentColor" d="M9.375 9.75h.378a2.25 2.25 0 0 1 3.586-2.458l3.5 3a2.25 2.25 0 0 1 0 3.416l-3.5 3a2.25 2.25 0 0 1-3.586-2.458h-.378V16c0 2.828 0 4.243.879 5.121c.878.879 2.293.879 5.121.879h1c2.828 0 4.243 0 5.121-.879c.879-.878.879-2.293.879-5.121V8c0-2.828 0-4.243-.879-5.121C20.618 2 19.203 2 16.375 2h-1c-2.828 0-4.243 0-5.121.879c-.879.878-.879 2.293-.879 5.121z"/>' +
-        '</svg></span>Query Parameters</div><div class="details-content">';
+    let html = '<div class="details-section"><div class="details-title">Query Parameters</div><div class="details-content">';
 
     for (const [key, values] of Object.entries(params)) {
         const value = Array.isArray(values) ? values.join(', ') : values;
@@ -151,14 +143,7 @@ function renderBody(body, bodyType) {
 
     return `
         <div class="details-section">
-            <div class="details-title">
-                <span class="details-icon request-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                        <path fill="currentColor" fill-rule="evenodd" d="M1.625 12c0 .414.336.75.75.75h10.973l-1.961 1.68a.75.75 0 1 0 .976 1.14l3.5-3a.75.75 0 0 0-1.14l-3.5-3a.75.75 0 1 0-.976 1.14l1.96 1.68H2.376a.75.75 0 0 0-.75.75" clip-rule="evenodd"/><path fill="currentColor" d="M9.375 9.75h.378a2.25 2.25 0 0 1 3.586-2.458l3.5 3a2.25 2.25 0 0 1 0 3.416l-3.5 3a2.25 2.25 0 0 1-3.586-2.458h-.378V16c0 2.828 0 4.243.879 5.121c.878.879 2.293.879 5.121.879h1c2.828 0 4.243 0 5.121-.879c.879-.878.879-2.293.879-5.121V8c0-2.828 0-4.243-.879-5.121C20.618 2 19.203 2 16.375 2h-1c-2.828 0-4.243 0-5.121.879c-.879.878-.879 2.293-.879 5.121z"/>
-                    </svg>
-                </span>
-                Body (${bodyType})
-            </div>
+            <div class="details-title">Body (${bodyType})</div>
             <div class="details-content">${escapeHtml(bodyContent)}</div>
         </div>
     `;
@@ -223,14 +208,7 @@ function renderResponseSectionHeader() {
 function renderResponseHeaders(headers, statusCode) {
     if (!headers || Object.keys(headers).length === 0) return '';
 
-    let html = '<div class="details-section">' +
-        '<div class="details-title">' +
-        '<span class="details-icon response-icon">' +
-        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">' +
-        '<path fill="currentColor" fill-rule="evenodd" d="M16.125 12a.75.75 0 0 0-.75-.75H4.402l1.961-1.68a.75.75 0 1 0-.976-1.14l-3.5 3a.75.75 0 0 0 1.14l3.5 3a.75.75 0 1 0 .976-1.14l-1.96-1.68h10.972a.75.75 0 0 0 .75-.75" clip-rule="evenodd"/><path fill="currentColor" d="M9.375 8c0 .702 0 1.053.169 1.306a1 1 0 0 0 .275.275c.253.169.604.169 1.306.169h4.25a2.25 2.25 0 0 1 0 4.5h-4.25c-.702 0-1.053 0-1.306.168a1 1 0 0 0-.275.276c-.169.253-.169.604-.169 1.306c0 2.828 0 4.243.879 5.121c.878.879 2.292.879 5.12.879h1c2.83 0 4.243 0 5.122-.879c.879-.878.879-2.293.879-5.121V8c0-2.828 0-4.243-.879-5.121S19.203 2 16.375 2h-1c-2.829 0-4.243 0-5.121.879c-.879.878-.879 2.293-.879 5.121"/>' +
-        '</svg></span>' +
-        `Response Headers <span class="status-code status-${statusCode}">${statusCode}</span></div>` +
-        '<div class="details-content">';
+    let html = '<div class="details-section"><div class="details-title">Response Headers <span class="status-code status-${statusCode}">${statusCode}</span></div><div class="details-content">';
 
     for (const [key, values] of Object.entries(headers)) {
         const value = Array.isArray(values) ? values.join(', ') : values;
@@ -254,14 +232,7 @@ function renderResponseBody(body) {
 
     return `
         <div class="details-section">
-            <div class="details-title">
-                <span class="details-icon response-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                        <path fill="currentColor" fill-rule="evenodd" d="M16.125 12a.75.75 0 0 0-.75-.75H4.402l1.961-1.68a.75.75 0 1 0-.976-1.14l-3.5 3a.75.75 0 0 0 1.14l3.5 3a.75.75 0 1 0 .976-1.14l-1.96-1.68h10.972a.75.75 0 0 0 .75-.75" clip-rule="evenodd"/><path fill="currentColor" d="M9.375 8c0 .702 0 1.053.169 1.306a1 1 0 0 0 .275.275c.253.169.604.169 1.306.169h4.25a2.25 2.25 0 0 1 0 4.5h-4.25c-.702 0-1.053 0-1.306.168a1 1 0 0 0-.275.276c-.169.253-.169.604-.169 1.306c0 2.828 0 4.243.879 5.121c.878.879 2.292.879 5.12.879h1c2.83 0 4.243 0 5.122-.879c.879-.878.879-2.293.879-5.121V8c0-2.828 0-4.243-.879-5.121S19.203 2 16.375 2h-1c-2.829 0-4.243 0-5.121.879c-.879.878-.879 2.293-.879 5.121"/>
-                    </svg>
-                </span>
-                Response Body
-            </div>
+            <div class="details-title">Response Body</div>
             <div class="details-content">${escapeHtml(bodyContent)}</div>
         </div>
     `;
