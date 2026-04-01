@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Form</title>
+</head>
+<body>
+  <h1>Test Form</h1>
+  <form action="/submit" method="post">
+    <div>
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" value="testuser">
+    </div>
+    <div>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" value="test@example.com">
+    </div>
+    <div>
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" value="30">
+    </div>
+    <div>
+      <label for="active">Active:</label>
+      <input type="checkbox" id="active" name="active" checked>
+    </div>
+    <div>
+      <label for="role">Role:</label>
+      <select id="role" name="role">
+        <option value="admin">Admin</option>
+        <option value="user" selected>User</option>
+        <option value="guest">Guest</option>
+      </select>
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,14 @@
+This is a plain text request body.
+It contains multiple lines and special characters:
+!@#$%^&*()
+
+Unicode characters: 你好世界 🌍
+Encoding test: <script>alert('xss')</script>
+
+Line 4: Testing line breaks
+Line 5: Testing tabs	here
+Line 6: Testing multiple spaces    here
+
+Special symbols: © ® ™ € £ ¥
+Math: ∑ ∫ √ ∞ ∂ ≠ ≤ ≥
+Arrows: ← → ↑ ↓ ↔ ↕

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<user>
+  <name>Test User</name>
+  <email>test@example.com</email>
+  <age>30</age>
+  <active>true</active>
+  <preferences>
+    <notification>true</notification>
+    <theme>dark</theme>
+    <language>en</language>
+  </preferences>
+  <roles>
+    <role>admin</role>
+    <role>user</role>
+  </roles>
+</user>

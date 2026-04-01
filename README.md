@@ -129,6 +129,141 @@ go-dummy-website/
     └── js/app.js           # Frontend JavaScript
 ```
 
+## Testing
+
+The project includes test scripts to verify that the request capture server correctly handles different HTTP methods and content types.
+
+### Prerequisites
+
+- Server must be running: `./server` or `go run .`
+- Scripts require curl (usually pre-installed on macOS/Linux)
+- On macOS/Linux, scripts are executable
+
+### Test Scripts
+
+Two test scripts are provided for comprehensive testing:
+
+#### 1. test-request.sh - Comprehensive Test Suite
+
+Runs 12 test requests covering various HTTP methods and content types.
+
+**Usage:**
+```bash
+./test-request.sh [URL]
+```
+
+**Default URL:** `http://localhost:8080`
+
+**What it tests:**
+
+**HTTP Methods:**
+- GET with headers and query params
+- POST with JSON body
+- PUT with form data
+- DELETE with custom headers
+- PATCH with partial update
+- OPTIONS (CORS preflight)
+- HEAD (header-only response)
+
+**Content Types:**
+- JSON (`application/json`)
+- XML (`application/xml`)
+- Plain text with unicode (`text/plain`)
+- HTML (`text/html`)
+- Form data (`application/x-www-form-urlencoded`)
+- Multipart form data (`multipart/form-data`)
+- Binary data (`application/octet-stream`)
+
+**Run all tests:**
+```bash
+./test-request.sh
+
+# Or with custom URL
+./test-request.sh http://localhost:8080
+```
+
+#### 2. test-single.sh - Single Request Test
+
+Makes a single HTTP request for quick testing.
+
+**Usage:**
+```bash
+./test-single.sh <URL> <METHOD> [QUERY_PARAMS] [BODY_FILE]
+```
+
+**Parameters:**
+- URL: Target endpoint (default: `http://localhost:8080/test`)
+- METHOD: HTTP method (GET, POST, PUT, DELETE, PATCH, OPTIONS, HEAD)
+- QUERY_PARAMS: Optional query string (e.g., `id=123&name=test`)
+- BODY_FILE: Optional file with request body
+
+**Examples:**
+
+Simple GET with query parameters:
+```bash
+./test-single.sh http://localhost:8080/api/users GET "id=123&name=test"
+```
+
+POST with JSON:
+```bash
+./test-single.sh http://localhost:8080/api/users POST "" sample-body.json
+```
+
+PATCH with XML:
+```bash
+./test-single.sh http://localhost:8080/api/users/123 PATCH "" sample.xml
+```
+
+POST with binary data:
+```bash
+./test-single.sh http://localhost:8080/upload POST "" sample.bin
+```
+
+### Sample Data Files
+
+Test scripts use these sample files for different content types:
+
+- **sample-body.json** - JSON with nested objects and arrays
+- **sample.xml** - XML document with nested elements
+- **sample.txt** - Plain text with unicode, emojis, and special characters
+- **sample.html** - HTML form with various input types
+- **sample-multipart.txt** - Multipart form data with file simulation
+- **sample.bin** - 100KB binary file
+
+### Viewing Test Results
+
+After running test scripts:
+
+1. Open web interface: `http://localhost:8080`
+2. View all captured requests in real-time
+3. Click on any request to see:
+   - Request headers, query parameters, and body
+   - Response headers and body
+   - HTTP method and status code
+4. Verify that all data displays correctly:
+   - Unicode characters show properly
+   - Binary data is truncated appropriately
+   - All content types are handled
+
+### What Gets Tested
+
+Each test verifies:
+
+- ✅ Request headers are captured and displayed
+- ✅ Query parameters are parsed correctly
+- ✅ Request body content is visible
+- ✅ Response headers are captured
+- ✅ Response body is shown
+- ✅ Different HTTP methods work correctly
+- ✅ Various content types are supported
+- ✅ Unicode and special characters display properly
+
+### Additional Documentation
+
+For more detailed information about test scripts, see [TEST_SCRIPTS.md](TEST_SCRIPTS.md)
+
+For planned enhancements and backlog, see [Plan](.opencode/plans/content-types-tests.md)
+
 ## API Endpoints
 
 ### Public Endpoints

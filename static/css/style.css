@@ -164,11 +164,12 @@ header h1 {
 
 .requests-container {
     max-height: calc(100vh - 250px);
-    overflow-y: auto;
+    overflow-y: scroll;
 }
 
 .request-card {
     margin-bottom: 15px;
+    margin-right: 7px;
     border: 1px solid #e0e0e0;
     border-radius: 6px;
     overflow: hidden;

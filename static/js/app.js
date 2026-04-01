@@ -194,8 +194,8 @@ function renderResponseSectionHeader(statusCode) {
         <div class="details-separator">
             <div class="separator-response-label">
                 <div class="separator-icon response-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
-                        <path fill="#4ade80" fill-rule="evenodd" d="M16.125 12a.75.75 0 0 0-.75-.75H4.402l1.961-1.68a.75.75 0 1 0-.976-1.14l-3.5 3a.75.75 0 0 0 1.14l3.5 3a.75.75 0 1 0 .976-1.14l-1.96-1.68h10.972a.75.75 0 0 0 .75-.75" clip-rule="evenodd"/><path fill="#4ade80" d="M9.375 8c0 .702 0 1.053.169 1.306a1 1 0 0 0 .275.275c.253.169.604.169 1.306.169h4.25a2.25 2.25 0 0 1 0 4.5h-4.25c-.702 0-1.053 0-1.306.168a1 1 0 0 0-.275.276c-.169.253-.169.604-.169 1.306c0 2.828 0 4.243.879 5.121c.878.879 2.292.879 5.12.879h1c2.83 0 4.243 0 5.122-.879c.879-.878.879 2.293.879-5.121V8c0-2.828 0-4.243-.879-5.121S19.203 2 16.375 2h-1c-2.829 0-4.243 0-5.121.879c-.879.878-.879 2.293-.879 5.121"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path fill="currentColor" fill-rule="evenodd" d="M9.375 8c0 .702 0 1.053.169 1.306a1 1 0 0 .275.275c.253.169.604.169 1.306.169h4.25a2.25 2.25 0 0 1 0 4.5h-4.25c-.702 0-1.053 0-1.306.168a1 1 0 0-.275.276c-.169.253-.169.604-.169 1.306c0 2.828 0 4.243.879 5.121c.878.879 2.292.879 5.12.879h1c2.83 0 4.243 0 5.122-.879c.879-.878.879 2.293-.879 5.121V8c0-2.828 0-4.243-.879-5.121S19.203 2 16.375 2h-1c-2.829 0-4.243 0-5.121C20.618 2 19.203 2 16.375 2h-1c-2.829 0-4.243 0-5.121S19.203 2 16.375 2h-1c-2.829 0-4.243 0-5.121.879c-.879.878-.879 2.293-.879 5.121"/>
                     </svg>
                 </div>
                 <span class="separator-text">RESPONSE:${statusCode}</span>
@@ -293,30 +293,32 @@ document.getElementById('responseForm').addEventListener('submit', async (e) => 
         }
     });
     
-    const response = await fetch('/send-response', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-            statusCode: parseInt(statusCode),
-            headers: headers,
-            body: body,
-        }),
-    });
-    
-    if (response.ok()) {
-        updateResponseStatus(true, parseInt(statusCode));
+     const response = await fetch('/send-response', {
+         method: 'POST',
+         headers: {
+             'Content-Type': 'application/json',
+         },
+         body: JSON.stringify({
+             statusCode: parseInt(statusCode),
+             headers: headers,
+             body: body,
+         }),
+     });
 
-        // Add visual feedback to submit button
-        const submitBtn = document.querySelector('[data-testid="submit-response-btn"]');
-        submitBtn.classList.add('success-state');
+     const responseOk = response.ok();
+
+     if (responseOk) {
+         updateResponseStatus(true, parseInt(statusCode));
+
+         // Add visual feedback to submit button
+         const submitBtn = document.querySelector('[data-testid="submit-response-btn"]');
+         submitBtn.classList.add('success-state');
         
-        // Remove success state after 2 seconds
-        setTimeout(() => {
-            submitBtn.classList.remove('success-state');
-        }, 2000);
-    }
+         // Remove success state after 2 seconds
+         setTimeout(() => {
+             submitBtn.classList.remove('success-state');
+         }, 2000);
+     }
 });
 
 document.getElementById('clearResponseBtn').addEventListener('click', async () => {

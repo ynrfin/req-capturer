@@ -1,0 +1,27 @@
+--boundary123
+Content-Disposition: form-data; name="field1"
+
+value1
+--boundary123
+Content-Disposition: form-data; name="field2"
+
+value2 with spaces
+--boundary123
+Content-Disposition: form-data; name="email"
+
+test@example.com
+--boundary123
+Content-Disposition: form-data; name="file"; filename="test.txt"
+Content-Type: text/plain
+
+This is a simulated file upload content.
+It can contain multiple lines and special characters.
+--boundary123
+Content-Disposition: form-data; name="checkbox1"
+
+on
+--boundary123
+Content-Disposition: form-data; name="select"
+
+option2
+--boundary123--
