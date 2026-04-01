@@ -58,24 +58,32 @@ function updateStatus(status) {
 function renderRequest(request) {
     const container = document.getElementById('requestsContainer');
     const emptyState = container.querySelector('.empty-state');
-    
+
     if (emptyState) {
         emptyState.remove();
     }
-    
+
     const card = document.createElement('div');
     card.className = 'request-card';
-    
+
     const methodClass = `method-${request.method}`;
-    const timestamp = new Date(request.timestamp).toLocaleTimeString();
-    
+    const timestamp = new Date(request.timestamp);
+    const formattedTime = `${timestamp.getFullYear()}-${String(timestamp.getMonth() + 1).padStart(2, '0')}-${String(timestamp.getDate()).padStart(2, '0')} ${String(timestamp.getHours()).padStart(2, '0')}:${String(timestamp.getMinutes()).padStart(2, '0')}:${String(timestamp.getSeconds()).padStart(2, '0')}`;
+
+    const contentType = getContentType(request.headers);
+    const requestID = request.id.substring(0, 8);
+
     card.innerHTML = `
         <div class="request-header" onclick="toggleDetails('${request.id}')">
-            <div>
+            <div class="request-header-left">
                 <span class="request-method ${methodClass}">${request.method}</span>
                 <span class="request-path">${request.path}</span>
+                ${contentType ? `<span class="content-type-badge">${contentType}</span>` : ''}
             </div>
-            <span class="request-timestamp">${timestamp}</span>
+            <div class="request-header-right">
+                <span class="request-id" title="Request ID">${requestID}</span>
+                <span class="request-timestamp">${formattedTime}</span>
+            </div>
         </div>
         <div class="request-details" id="details-${request.id}" style="display: none;">
             ${renderRequestSectionHeader()}
@@ -87,7 +95,7 @@ function renderRequest(request) {
             ${request.response ? renderResponseBody(request.response.body) : ''}
         </div>
     `;
-    
+
     container.insertBefore(card, container.firstChild);
 }
 
@@ -96,6 +104,17 @@ function toggleDetails(id) {
     if (details) {
         details.style.display = details.style.display === 'none' ? 'block' : 'none';
     }
+}
+
+function getContentType(headers) {
+    if (!headers || !headers['Content-Type']) return '';
+
+    const contentType = headers['Content-Type'];
+    if (Array.isArray(contentType)) {
+        return contentType[0].split(';')[0];
+    }
+
+    return contentType.split(';')[0];
 }
 
 function renderHeaders(headers) {
@@ -333,6 +352,7 @@ document.getElementById('clearResponseBtn').addEventListener('click', async () =
 
 async function loadResponseConfig() {
     const response = await fetch('/response-config');
+  console.log(response)
     if (response.ok()) {
         const config = await response.json();
         if (config.active) {

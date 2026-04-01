@@ -262,6 +262,8 @@ Each test verifies:
 
 For more detailed information about test scripts, see [TEST_SCRIPTS.md](TEST_SCRIPTS.md)
 
+For a comprehensive guide explaining what each test does, see [TEST_REFERENCE.md](TEST_REFERENCE.md)
+
 For planned enhancements and backlog, see [Plan](.opencode/plans/content-types-tests.md)
 
 ## API Endpoints

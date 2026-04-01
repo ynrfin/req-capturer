@@ -185,6 +185,44 @@ header h1 {
     transition: background 0.2s;
 }
 
+.request-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.request-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.content-type-badge {
+    background: #9c27b0;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+}
+
+.request-id {
+    font-family: monospace;
+    font-size: 11px;
+    color: #666;
+    background: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.content-type-badge:hover {
+    opacity: 0.8;
+    cursor: help;
+}
+
 .request-header:hover {
     background: #f0f0f0;
 }
@@ -240,8 +278,9 @@ header h1 {
 }
 
 .request-timestamp {
-    font-size: 12px;
-    color: #888;
+    font-size: 11px;
+    color: #666;
+    font-family: monospace;
 }
 
 .request-details {
